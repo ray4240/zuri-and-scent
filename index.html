@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/favicon.svg">
+  <meta name="theme-color" content="#161311">
   <title>Zuri &amp; Scent | Luxury Coastal Deras &amp; Fine Perfumery — Nationwide Delivery Across Kenya</title>
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
@@ -21,7 +23,7 @@
             sand: '#FAF7F2',
             sandDark: '#EFE9DF',
             gold: '#C59B48',
-            goldDark: '#A67C2E',
+            goldDark: '#8A6420',
             terracotta: '#9E472A',
             sage: '#4A5D4E',
             sageLight: '#E7EDE8',
@@ -39,38 +41,55 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-sand text-obsidian antialiased">
+  <a href="#collections" class="skip-link">Skip to products</a>
 
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-obsidian text-sand text-xs py-2.5 px-4 text-center tracking-wider">
-    ✨ <span class="text-gold font-semibold">100% IN-STOCK &amp; READY FOR DISPATCH</span> — Nationwide Courier &amp; Parcel Delivery Across All 47 Counties
+    <svg class="text-gold inline-block w-4 h-4 -mt-0.5 mr-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg> <span class="text-gold font-semibold">ORDER ON WHATSAPP IN MINUTES</span> — Nationwide Courier &amp; Parcel Delivery Across All 47 Counties
   </div>
 
   <!-- NAVIGATION -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/80">
+  <header id="site-header" class="sticky top-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-full bg-obsidian text-gold font-serif text-xl font-bold flex items-center justify-center">Z</span>
+      <a href="#" class="flex items-center gap-3 rounded-full" aria-label="Zuri &amp; Scent home">
+        <img src="assets/images/logo/logo-mark.svg" alt="" width="46" height="46" class="w-11 h-11 drop-shadow-sm" />
         <div>
-          <span class="font-serif text-2xl font-bold tracking-tight text-obsidian block leading-none">Zuri &amp; Scent</span>
-          <span class="text-[10px] uppercase tracking-[0.25em] text-stone-500">Nationwide • Kenya</span>
+          <span class="font-serif text-[26px] font-bold tracking-tight text-obsidian block leading-none">Zuri <span class="italic text-goldDark">&amp;</span> Scent</span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-stone-600">Coastal Deras • Fine Perfume</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
-        <a href="#collections" class="hover:text-goldDark transition-colors">Shop All</a>
-        <a href="#collections" onclick="renderProducts('dera')" class="hover:text-goldDark transition-colors">Coastal Deras</a>
-        <a href="#collections" onclick="renderProducts('perfume-women')" class="hover:text-goldDark transition-colors">Women's Scents</a>
-        <a href="#collections" onclick="renderProducts('perfume-men')" class="hover:text-goldDark transition-colors">Men's Scents</a>
-        <a href="#bundles" class="hover:text-goldDark transition-colors">Curated Sets</a>
-        <a href="#lookbook" class="hover:text-goldDark transition-colors">Coastal Campaign</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700" aria-label="Main">
+        <a href="#collections" data-spy="collections" class="nav-link">Shop All</a>
+        <a href="#collections" onclick="renderProducts('dera')" class="nav-link">Coastal Deras</a>
+        <a href="#collections" onclick="renderProducts('perfume-women')" class="nav-link">Women's Scents</a>
+        <a href="#collections" onclick="renderProducts('perfume-men')" class="nav-link">Men's Scents</a>
+        <a href="#bundles" data-spy="bundles" class="nav-link">Curated Sets</a>
+        <a href="#lookbook" data-spy="lookbook" class="nav-link">Coastal Campaign</a>
       </nav>
 
-      <div class="flex items-center gap-4">
-        <button onclick="openCart()" class="relative bg-obsidian text-sand px-4 py-2.5 rounded-full text-sm font-medium hover:bg-goldDark transition-colors flex items-center gap-2 cursor-pointer">
-          <span>Shopping Bag</span>
-          <span id="cart-count" class="bg-gold text-obsidian text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      <div class="flex items-center gap-2">
+        <button onclick="openCart()" aria-label="Open shopping bag" class="relative bg-obsidian text-sand pl-4 pr-3 py-2.5 min-h-[44px] rounded-full text-sm font-medium hover:bg-goldDark transition-colors flex items-center gap-2.5 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="hidden sm:inline">Shopping Bag</span>
+          <span id="cart-count" aria-live="polite" class="bg-gold text-obsidian text-xs font-bold min-w-[22px] h-[22px] px-1 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-obsidian hover:bg-stone-100 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200/80 bg-sand/95">
+      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col text-base font-medium text-obsidian" aria-label="Mobile">
+        <a href="#collections" onclick="renderProducts('all');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Shop All</a>
+        <a href="#collections" onclick="renderProducts('dera');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Coastal Deras</a>
+        <a href="#collections" onclick="renderProducts('perfume-women');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Women's Scents</a>
+        <a href="#collections" onclick="renderProducts('perfume-men');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Men's Scents</a>
+        <a href="#bundles" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/70">Curated Sets</a>
+        <a href="#lookbook" onclick="closeMobileMenu()" class="py-3">Coastal Campaign</a>
+      </nav>
     </div>
   </header>
 
@@ -138,10 +157,10 @@
           Kenyan Resort Couture &amp; Haute Parfumerie
         </span>
         <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-sand leading-[1.08] mb-6">
-          Draped in Coastal Silk. Defined by <span class="italic text-gold">Signature Scent.</span>
+          Draped in Coastal Colour. Defined by <span class="italic text-gold">Signature Scent.</span>
         </h1>
         <p class="text-stone-300 text-lg leading-relaxed mb-8">
-          An elevated house uniting hand-dyed coastal Deras with authentic designer and Arabian fragrances for women and men. Ready in stock with fast delivery to every town and county across Kenya.
+          Coastal Deras and fine Eau de Parfum from Brown Orchid and Smart Collection, for women and men. Order today and we deliver to every town and county across Kenya.
         </p>
         <div class="flex flex-wrap gap-4">
           <a href="#collections" class="bg-gold hover:bg-white text-obsidian font-semibold px-7 py-4 rounded-xl transition-colors">
@@ -155,16 +174,16 @@
         <!-- Brand Pillars -->
         <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/15 text-sand">
           <div>
-            <p class="font-serif text-2xl font-bold text-gold">100%</p>
-            <p class="text-xs text-stone-300">In-Stock Inventory</p>
+            <p class="font-serif text-2xl font-bold text-gold">KES 600</p>
+            <p class="text-xs text-stone-300">Deras From</p>
           </div>
           <div>
             <p class="font-serif text-2xl font-bold text-gold">47 Counties</p>
             <p class="text-xs text-stone-300">Countrywide Coverage</p>
           </div>
           <div>
-            <p class="font-serif text-2xl font-bold text-gold">Express</p>
-            <p class="text-xs text-stone-300">Nationwide Dispatch</p>
+            <p class="font-serif text-2xl font-bold text-gold">M-Pesa</p>
+            <p class="text-xs text-stone-300">Pay by Send Money</p>
           </div>
         </div>
 
@@ -175,6 +194,7 @@
           <button onclick="goToHeroSlide(2)" class="hero-dot w-3 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer" aria-label="Slide 3"></button>
           <button onclick="goToHeroSlide(3)" class="hero-dot w-3 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer" aria-label="Slide 4"></button>
           <span id="hero-slide-label" class="text-[11px] uppercase tracking-widest text-stone-300 ml-2">01 / 04 • Coastal Drapes</span>
+          <button id="hero-motion-btn" onclick="toggleHeroMotion()" aria-pressed="false" class="ml-3 min-h-[44px] px-3 text-[11px] uppercase tracking-widest text-stone-200 border border-white/30 rounded-full hover:bg-white/10 cursor-pointer">Pause video</button>
         </div>
       </div>
     </div>
@@ -187,7 +207,7 @@
         <div class="text-center max-w-xl mx-auto mb-8">
           <span class="text-xs uppercase tracking-widest text-goldDark font-bold">Personal Concierge</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Curate Your Signature Pairing</h2>
-          <p class="text-sm text-stone-600 mt-2">Select your occasion and fragrance preference to match an in-stock Dera with its ideal scent.</p>
+          <p class="text-sm text-stone-600 mt-2">Select your occasion and fragrance preference to match a Dera with its ideal scent.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -222,22 +242,22 @@
   <section id="collections" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
       <div>
-        <span class="text-xs uppercase tracking-widest text-goldDark font-bold">Ready for Immediate Dispatch</span>
+        <span class="text-xs uppercase tracking-widest text-goldDark font-bold">Order Now, Confirm on WhatsApp</span>
         <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-1">The Curated Collection</h2>
       </div>
 
       <!-- Category Filters -->
       <div class="flex flex-wrap gap-2">
-        <button data-filter="all" onclick="renderProducts('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer">
+        <button data-filter="all" onclick="renderProducts('all')" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium border transition-colors cursor-pointer">
           All Items (13)
         </button>
-        <button data-filter="dera" onclick="renderProducts('dera')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer">
+        <button data-filter="dera" onclick="renderProducts('dera')" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium border transition-colors cursor-pointer">
           Coastal Deras (5)
         </button>
-        <button data-filter="perfume-women" onclick="renderProducts('perfume-women')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer">
+        <button data-filter="perfume-women" onclick="renderProducts('perfume-women')" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium border transition-colors cursor-pointer">
           Women's &amp; Unisex Scents (4)
         </button>
-        <button data-filter="perfume-men" onclick="renderProducts('perfume-men')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer">
+        <button data-filter="perfume-men" onclick="renderProducts('perfume-men')" class="filter-btn px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium border transition-colors cursor-pointer">
           Men's Scents (4)
         </button>
       </div>
@@ -269,16 +289,16 @@
           Crafted for Ocean Breezes &amp; Golden Hours
         </h2>
         <p class="text-stone-600 leading-relaxed mb-6">
-          Every Zuri &amp; Scent Dera is hand-dyed in small coastal batches using breathable, flowing fabrics designed to carry fine fragrance notes effortlessly—shipped directly to clients nationwide.
+          Our Deras come in backless tie-dye and relaxed printed styles, light and flowing for warm days, and delivered directly to clients nationwide.
         </p>
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-sandDark p-4 rounded-2xl border border-stone-200">
-            <p class="font-serif text-xl font-bold text-obsidian">100% Breathable Silk-Rayon</p>
-            <p class="text-xs text-stone-600 mt-1">Color-fast coastal tie-dye crafted for warm days &amp; evening elegance.</p>
+            <p class="font-serif text-xl font-bold text-obsidian">Light, Flowing Deras</p>
+            <p class="text-xs text-stone-600 mt-1">Backless tie-dye and printed Deras for everyday wear and evenings out.</p>
           </div>
           <div class="bg-sandDark p-4 rounded-2xl border border-stone-200">
-            <p class="font-serif text-xl font-bold text-obsidian">Authentic Eau de Parfums</p>
-            <p class="text-xs text-stone-600 mt-1">Sealed designer &amp; Arabian fragrances curated to last 12+ hours.</p>
+            <p class="font-serif text-xl font-bold text-obsidian">Eau de Parfum Range</p>
+            <p class="text-xs text-stone-600 mt-1">Brown Orchid and Smart Collection in 25ml, 80ml and 100ml bottles.</p>
           </div>
         </div>
       </div>
@@ -305,8 +325,8 @@
   <footer class="bg-obsidian text-stone-400 py-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
       <div>
-        <span class="font-serif text-2xl font-bold text-sand">Zuri &amp; Scent</span>
-        <p class="text-sm mt-2 max-w-md">Serving clients nationwide across Kenya. Authentic fine fragrances &amp; bespoke coastal resort wear delivered to your doorstep or preferred pickup point.</p>
+        <span class="flex items-center gap-3"><img src="assets/images/logo/logo-mark.svg" alt="" width="40" height="40" class="w-10 h-10" /><span class="font-serif text-2xl font-bold text-sand">Zuri <span class="italic text-gold">&amp;</span> Scent</span></span>
+        <p class="text-sm mt-2 max-w-md">Serving clients nationwide across Kenya. Eau de Parfum and coastal Deras delivered to your doorstep or preferred pickup point.</p>
       </div>
       <div class="text-sm">
         <p class="text-sand font-medium">Direct Client Concierge</p>
@@ -320,7 +340,7 @@
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-sand z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
     <div class="flex items-center justify-between pb-4 border-b border-stone-200">
       <h3 class="font-serif text-2xl font-bold text-obsidian">Your Shopping Bag</h3>
-      <button onclick="closeCart()" class="text-stone-500 hover:text-obsidian text-2xl leading-none cursor-pointer">&times;</button>
+      <button onclick="closeCart()" aria-label="Close shopping bag" class="w-11 h-11 flex items-center justify-center text-stone-600 hover:text-obsidian text-3xl leading-none cursor-pointer rounded-full">&times;</button>
     </div>
 
     <div id="cart-items" class="flex-1 overflow-y-auto my-4"></div>
@@ -329,6 +349,7 @@
       <div id="checkout-details" class="hidden mb-4">
         <h4 class="font-serif text-lg font-bold text-obsidian mb-0.5">Your Delivery Details</h4>
         <p class="text-xs text-stone-500 mb-3">Required. These are sent with your order so we can confirm and dispatch.</p>
+        <p id="checkout-summary" tabindex="-1" role="alert" class="hidden text-sm text-terracotta bg-terracotta/10 p-3 rounded-lg mb-3"></p>
         <div class="space-y-3">
         <div>
           <label for="customer-name" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Full name *</label>

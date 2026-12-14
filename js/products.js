@@ -1,6 +1,6 @@
 // =========================================================================
 // ZURI & SCENT - PRODUCT CATALOG DATA
-// All items are 100% In-Stock & available for nationwide delivery across Kenya
+// Edit prices, names and sizes here. Prices are in KES.
 // =========================================================================
 
 // Dera sizes offered (edit this list if your deras come in different sizes)
@@ -9,197 +9,139 @@ const DERA_SIZES = [
 ];
 
 // PERFUMES: each perfume has a `sizes` list of { label, price }.
-// To offer more bottle sizes, add another entry, e.g. { label: "50ml", price: 2200 }.
-// The first entry is the default size shown on the card.
+// To offer more bottle sizes add another entry, e.g. { label: "50ml", price: 2000 }.
+// Optional fields: video (plays on the card), mediaPosition (CSS object-position).
 
 const PRODUCTS = [
-  // --- COASTAL TIE-DYE DERAS (Linked to assets/images/deras/Dera-1.png to Dera-5.png) ---
+  // --- BACKLESS TIE-DYE DERAS (KES 800) ---
   {
-    id: "dera-01",
-    name: "Lamu Sunburst Silk Dera",
-    category: "dera",
-    subCategory: "Hand-Dyed Tie-Dye",
-    price: 1800,
-    image: "assets/images/deras/Dera-1.png",
-    badge: "In Stock • Ready to Ship",
-    description: "Breathable coastal rayon-silk drape in golden ochre, ivory, and deep ocean indigo. Includes matching head scarf (leso/mtandio).",
-    sizes: DERA_SIZES,
-    pairingNote: "Pairs best with Lattafa Yara or Baccarat Rouge 540"
+    id: "dera-01", name: "Lamu Sunburst Backless Dera", category: "dera",
+    subCategory: "Backless • Hand-Dyed Tie-Dye", price: 800,
+    image: "assets/images/deras/Dera-1.webp", badge: "Backless Dera",
+    description: "Halter-neck backless dera in sand, gold and slate-blue tie-dye. Long, flowing and light for warm coastal days.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Brown Orchid (80ml)"
   },
   {
-    id: "dera-02",
-    name: "Diani Coral & Seafoam Dera",
-    category: "dera",
-    subCategory: "Hand-Dyed Tie-Dye",
-    price: 1800,
-    image: "assets/images/deras/Dera-2.png",
-    badge: "Bestseller",
-    description: "Vibrant coastal sunset coral and emerald starburst pattern. Ultra-soft, non-cling drape tailored for warm afternoons and evening lounging.",
-    sizes: DERA_SIZES,
-    pairingNote: "Pairs best with Kayali Vanilla 28 or Delina Exclusif"
+    id: "dera-02", name: "Diani Coral & Seafoam Backless Dera", category: "dera",
+    subCategory: "Backless • Hand-Dyed Tie-Dye", price: 800,
+    image: "assets/images/deras/Dera-2.webp", badge: "Backless Dera",
+    description: "Coral and deep green starburst tie-dye on white. A halter backless dera made for afternoons and evenings.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Brown Orchid Rose Edition"
   },
   {
-    id: "dera-03",
-    name: "Zanzibar Royal Violet Dera",
-    category: "dera",
-    subCategory: "Hand-Dyed Tie-Dye",
-    price: 2000,
-    image: "assets/images/deras/Dera-3.png",
-    badge: "Limited Batch",
-    description: "Rich royal purple halter-neck coastal gown accented with gold-and-ivory diagonal tie-dye waves. Includes matching scarf.",
-    sizes: DERA_SIZES,
-    pairingNote: "Pairs best with YSL Libre Intense or Khamrah"
+    id: "dera-03", name: "Zanzibar Royal Violet Backless Dera", category: "dera",
+    subCategory: "Backless • Tie-Dye", price: 800,
+    image: "assets/images/deras/Dera-3.webp", badge: "Backless Dera",
+    description: "Rich royal purple halter dera with gold-and-ivory diagonal tie-dye bands.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Smart Collection No. 02"
   },
   {
-    id: "dera-04",
-    name: "Watamu Espresso & Ivory Dera",
-    category: "dera",
-    subCategory: "Hand-Dyed Tie-Dye",
-    price: 1800,
-    image: "assets/images/deras/Dera-4.png",
-    badge: "In Stock • Ready to Ship",
-    description: "Minimalist monochrome espresso brown and crisp ivory rib-tie motif. Effortless resort elegance for brunch or home hosting.",
-    sizes: DERA_SIZES,
-    pairingNote: "Pairs best with Lattafa Khamrah or Oud Mood"
+    id: "dera-04", name: "Watamu Espresso & Ivory Backless Dera", category: "dera",
+    subCategory: "Backless • Hand-Dyed Tie-Dye", price: 800,
+    image: "assets/images/deras/Dera-4.webp", badge: "Backless Dera",
+    description: "Espresso brown and ivory rib-tie motif in a simple halter backless cut. Easy resort elegance.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Brown Orchid (80ml)"
   },
   {
-    id: "dera-05",
-    name: "Malindi Saffron & Emerald Dera",
-    category: "dera",
-    subCategory: "Hand-Dyed Tie-Dye",
-    price: 2000,
-    image: "assets/images/deras/Dera-5.png",
-    badge: "New Arrival",
-    description: "Warm saffron gold bodice framed by deep forest-emerald coastal tie-dye borders. Lightweight, airy, and color-fast.",
-    sizes: DERA_SIZES,
-    pairingNote: "Pairs best with Club de Nuit Woman or Baccarat Rouge"
+    id: "dera-05", name: "Malindi Saffron & Emerald Backless Dera", category: "dera",
+    subCategory: "Backless • Hand-Dyed Tie-Dye", price: 800,
+    image: "assets/images/deras/Dera-5.webp", badge: "Backless Dera",
+    description: "Warm saffron gold bodice with deep forest-emerald tie-dye borders. Light and airy.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Smart Collection No. 02"
   },
 
-  // --- WOMEN'S & UNISEX FINE PERFUMES (In Stock) ---
+  // --- NORMAL DERAS (KES 600) ---
   {
-    id: "perf-w-01",
-    name: "Lattafa Yara Eau de Parfum (100ml)",
-    category: "perfume-women",
-    subCategory: "Women • Gourmand Floral",
-    price: 3200,
-    image: "assets/images/perfumes/perf-w-01.svg",
-    badge: "In Stock • 100ml",
-    description: "Creamy vanilla orchid, tropical heliotrope, and soft sandalwood musk. The ultimate everyday coastal signature scent.",
-    sizes: [{ label: "100ml", price: 3200 }],
-    pairingNote: "Top pick for Coral & Gold Deras"
+    id: "dera-06", name: "Kilifi Emerald Bloom Dera", category: "dera",
+    subCategory: "Normal Dera • Printed", price: 600,
+    image: "assets/images/deras/Dera-6.jpg", badge: "Normal Dera", mediaPosition: "50% 30%",
+    description: "Loose, relaxed dera in emerald green with bold white star flowers and a patterned border.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Brown Orchid Rose Edition"
   },
   {
-    id: "perf-w-02",
-    name: "YSL Libre Intense EDP (90ml)",
-    category: "perfume-women",
-    subCategory: "Women • Warm Floral",
-    price: 14500,
-    image: "assets/images/perfumes/perf-w-02.svg",
-    badge: "Authentic Designer",
-    description: "Moroccan orange blossom, French lavender, and glowing Madagascar vanilla. Bold, radiant, and long-lasting in humid weather.",
-    sizes: [{ label: "90ml", price: 14500 }],
-    pairingNote: "Top pick for Royal Violet Dera"
+    id: "dera-07", name: "Shela Garden Leaf Dera", category: "dera",
+    subCategory: "Normal Dera • Printed", price: 600,
+    image: "assets/images/deras/Dera-7.jpg", video: "assets/images/deras/Dera-7.mp4", badge: "Normal Dera", mediaPosition: "50% 72%",
+    description: "Loose short-sleeve dera in white with green leaf and floral print. Comfortable for everyday wear.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Smart Collection No. 02"
   },
   {
-    id: "perf-w-03",
-    name: "Lattafa Khamrah EDP (100ml)",
-    category: "perfume-women",
-    subCategory: "Unisex • Spiced Amber",
-    price: 3800,
-    image: "assets/images/perfumes/perf-w-03.svg",
-    badge: "Bestseller • 100ml",
-    description: "Cinnamon spice, dates, praline, and warm tonka bean. A rich, captivating unisex aroma that lingers for 12+ hours.",
-    sizes: [{ label: "100ml", price: 3800 }],
-    pairingNote: "Top pick for Espresso & Ivory Dera"
-  },
-  {
-    id: "perf-w-04",
-    name: "Maison Francis Kurkdjian BR540 (70ml)",
-    category: "perfume-women",
-    subCategory: "Unisex • Amber Floral",
-    price: 28500,
-    image: "assets/images/perfumes/perf-w-04.svg",
-    badge: "Luxury Niche",
-    description: "Luminous saffron, jasmine grandiflorum, amberwood, and fir resin. Pure coastal sophistication in a crystal flacon.",
-    sizes: [{ label: "70ml", price: 28500 }],
-    pairingNote: "Signature pairing for all Silk Deras"
+    id: "dera-08", name: "Kikambala Midnight Leopard Dera", category: "dera",
+    subCategory: "Normal Dera • Printed", price: 600,
+    image: "assets/images/deras/Dera-8.jpg", video: "assets/images/deras/Dera-8.mp4", badge: "Normal Dera", mediaPosition: "50% 72%",
+    description: "Loose short-sleeve dera in black and white leopard-style print.",
+    sizes: DERA_SIZES, pairingNote: "Pairs well with Smart Collection No. 446"
   },
 
-  // --- MEN'S FINE PERFUMES (In Stock) ---
+  // --- WOMEN'S PERFUMES ---
   {
-    id: "perf-m-01",
-    name: "Dior Sauvage Eau de Parfum (100ml)",
-    category: "perfume-men",
-    subCategory: "Men • Fresh Spicy Amber",
-    price: 16500,
-    image: "assets/images/perfumes/perf-m-01.svg",
-    badge: "In Stock • 100ml",
-    description: "Crisp Reggio bergamot, Sichuan pepper, star anise, and Papua New Guinean vanilla absolute. Iconic evening presence.",
-    sizes: [{ label: "100ml", price: 16500 }],
-    pairingNote: "Ideal for coastal dinners & executive wear"
+    id: "perf-w-01", name: "Brown Orchid Rose Edition (80ml)", category: "perfume-women",
+    subCategory: "Women • Fragrance World", price: 3800,
+    image: "assets/images/perfumes/perf-w-01.jpg", badge: "Eau de Parfum • 80ml",
+    description: "Fragrance World Eau de Parfum in a pink leather-textured bottle with a satin ribbon. A gift-ready look.",
+    sizes: [{ label: "80ml", price: 3800 }], pairingNote: "Pairs well with Diani Coral Dera"
   },
   {
-    id: "perf-m-02",
-    name: "Armaf Club de Nuit Intense Man (105ml)",
-    category: "perfume-men",
-    subCategory: "Men • Woody Citrus",
-    price: 4800,
-    image: "assets/images/perfumes/perf-m-02.svg",
-    badge: "Top Value • 105ml",
-    description: "Zesty lemon, pineapple, smoky birchwood, and musk. High-projection powerhouse fragrance at an accessible price point.",
-    sizes: [{ label: "105ml", price: 4800 }],
-    pairingNote: "All-day freshness across Kenya's climates"
+    id: "perf-w-02", name: "Smart Collection No. 02 (100ml)", category: "perfume-women",
+    subCategory: "Women • Smart Collection", price: 2500,
+    image: "assets/images/perfumes/perf-w-02.jpg", badge: "Eau de Parfum • 100ml",
+    description: "Smart Collection Eau de Parfum, 100ml, in a red-toned bottle and box.",
+    sizes: [{ label: "100ml", price: 2500 }], pairingNote: "Pairs well with Royal Violet or Saffron Deras"
+  },
+
+  // --- MEN'S PERFUMES ---
+  {
+    id: "perf-m-01", name: "Brown Orchid (80ml)", category: "perfume-men",
+    subCategory: "Men • Fragrance World", price: 3800,
+    image: "assets/images/perfumes/perf-m-01.jpg", video: "assets/images/perfumes/perf-m-01.mp4", badge: "Eau de Parfum • 80ml",
+    description: "Fragrance World Eau de Parfum in a leather-textured bottle with a side ribbon. A free deo spray comes in the box.",
+    sizes: [{ label: "80ml", price: 3800 }], pairingNote: "Pairs well with Lamu Sunburst or Watamu Deras"
   },
   {
-    id: "perf-m-03",
-    name: "Bleu de Chanel Eau de Parfum (100ml)",
-    category: "perfume-men",
-    subCategory: "Men • Woody Aromatic",
-    price: 18500,
-    image: "assets/images/perfumes/perf-m-03.svg",
-    badge: "Authentic Designer",
-    description: "Grapefruit, incense, ginger, and New Caledonian sandalwood. Timeless, clean, and effortlessly refined.",
-    sizes: [{ label: "100ml", price: 18500 }],
-    pairingNote: "Signature gentleman's scent"
+    id: "perf-m-02", name: "Smart Collection No. 172 Sport (100ml)", category: "perfume-men",
+    subCategory: "Men • Smart Collection", price: 2500,
+    image: "assets/images/perfumes/perf-m-02.jpg", badge: "Eau de Parfum • 100ml",
+    description: "Smart Collection Eau de Parfum, 100ml, in a light yellow-green sport style bottle.",
+    sizes: [{ label: "100ml", price: 2500 }], pairingNote: "Everyday and daytime wear"
   },
   {
-    id: "perf-m-04",
-    name: "Lattafa Asad Eau de Parfum (100ml)",
-    category: "perfume-men",
-    subCategory: "Men • Vanilla Oud Spice",
-    price: 3600,
-    image: "assets/images/perfumes/perf-m-04.svg",
-    badge: "In Stock • 100ml",
-    description: "Black pepper, roasted coffee, patchouli, and rich bourbon vanilla. Bold Arabian luxury built for evening occasions.",
-    sizes: [{ label: "100ml", price: 3600 }],
-    pairingNote: "Best-selling men's Arabian EDP"
+    id: "perf-m-03", name: "Smart Collection No. 322 (100ml)", category: "perfume-men",
+    subCategory: "Men • Smart Collection", price: 2500,
+    image: "assets/images/perfumes/perf-m-03.jpg", badge: "Eau de Parfum • 100ml",
+    description: "Smart Collection Eau de Parfum, 100ml, in a sleek black bottle and box.",
+    sizes: [{ label: "100ml", price: 2500 }], pairingNote: "A dark, evening-ready look"
+  },
+  {
+    id: "perf-m-04", name: "Smart Collection No. 313 (100ml)", category: "perfume-men",
+    subCategory: "Men • Smart Collection", price: 2500,
+    image: "assets/images/perfumes/perf-m-04.jpg", badge: "Eau de Parfum • 100ml",
+    description: "Smart Collection Eau de Parfum, 100ml, in a deep green bottle.",
+    sizes: [{ label: "100ml", price: 2500 }], pairingNote: "Everyday wear"
+  },
+  {
+    id: "perf-m-05", name: "Smart Collection No. 446 (25ml)", category: "perfume-men",
+    subCategory: "Men • Smart Collection", price: 1500,
+    image: "assets/images/perfumes/perf-m-05.jpg", badge: "Eau de Parfum • 25ml",
+    description: "Smart Collection Eau de Parfum in a compact 25ml bottle. Easy to carry and gift.",
+    sizes: [{ label: "25ml", price: 1500 }], pairingNote: "Travel-size gift"
   }
 ];
 
 const CURATED_BUNDLES = [
   {
-    id: "bundle-01",
-    name: "The Diani Sunset Duo",
-    items: "Diani Coral Dera + Lattafa Yara (100ml)",
-    deraId: "dera-02",
-    perfumeId: "perf-w-01",
-    tag: "Save 5%"
+    id: "bundle-01", name: "The Diani Sunset Duo",
+    items: "Diani Coral Backless Dera + Brown Orchid Rose Edition (80ml)",
+    deraId: "dera-02", perfumeId: "perf-w-01", tag: "Save 5%"
   },
   {
-    id: "bundle-02",
-    name: "The Swahili Noir Collection",
-    items: "Watamu Espresso Dera + Lattafa Khamrah (100ml)",
-    deraId: "dera-04",
-    perfumeId: "perf-w-03",
-    tag: "Save 5%"
+    id: "bundle-02", name: "The Swahili Noir Collection",
+    items: "Watamu Espresso Backless Dera + Brown Orchid (80ml)",
+    deraId: "dera-04", perfumeId: "perf-m-01", tag: "Save 5%"
   },
   {
-    id: "bundle-03",
-    name: "Couples Coastal Escape Set",
-    items: "Lamu Sunburst Dera + Club de Nuit Intense Man",
-    deraId: "dera-01",
-    perfumeId: "perf-m-02",
-    tag: "His & Hers Gift"
+    id: "bundle-03", name: "Couples Coastal Escape Set",
+    items: "Kilifi Emerald Bloom Dera + Smart Collection No. 172 Sport",
+    deraId: "dera-06", perfumeId: "perf-m-02", tag: "His & Hers Gift"
   }
 ];
 

@@ -10,6 +10,14 @@ const BUSINESS_WHATSAPP = "254729006573";
 const PAYMENT_PHONE_DISPLAY = "+254 704 423 457";
 const PAYMENT_PHONE_RAW = "+254704423457";
 
+// Respect the visitor's "reduce motion" setting: videos stay paused until they press play
+const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let heroPaused = REDUCED_MOTION;
+const ICON_SPARK = '<svg class="inline-block w-3.5 h-3.5 -mt-0.5 mr-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
+function fallbackImage(product) {
+  return product.category === "dera" ? "assets/images/deras/Dera-1.webp" : "assets/images/perfumes/placeholder.svg";
+}
+
 // Hero Slideshow State (4 Videos)
 let currentHeroSlide = 0;
 let heroSlideInterval = null;
@@ -24,6 +32,7 @@ const HERO_SLIDE_LABELS = [
 document.addEventListener("DOMContentLoaded", () => {
   initHeroSlideshow();
   initHeroVisibilityObserver();
+  updateFilterCounts();
   renderProducts('all');
   renderBundles();
   updateCartUI();
@@ -50,7 +59,7 @@ function attachSlideVideos(slideEl) {
 }
 
 function playWhenReady(video) {
-  if (!video || shouldSaveData() || document.hidden || !isHeroInView) return;
+  if (!video || heroPaused || shouldSaveData() || document.hidden || !isHeroInView) return;
 
   const tryPlay = () => {
     if (!document.hidden && isHeroInView) {
@@ -135,7 +144,7 @@ function initHeroSlideshow() {
   }
 
   heroSlideInterval = setInterval(() => {
-    if (!document.hidden && isHeroInView) {
+    if (!document.hidden && isHeroInView && !heroPaused) {
       const nextIndex = (currentHeroSlide + 1) % slides.length;
       goToHeroSlide(nextIndex, false);
     }
@@ -190,6 +199,16 @@ function formatKES(amount) {
   return "KES " + amount.toLocaleString("en-KE");
 }
 
+// Keep the category filter buttons in sync with the catalog
+function updateFilterCounts() {
+  const labels = { all: "All Items", dera: "Coastal Deras", "perfume-women": "Women's Scents", "perfume-men": "Men's Scents" };
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    const f = btn.dataset.filter;
+    const n = f === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === f).length;
+    btn.textContent = `${labels[f]} (${n})`;
+  });
+}
+
 // Render Product Grid
 function renderProducts(filter = 'all') {
   activeFilter = filter;
@@ -213,14 +232,20 @@ function renderProducts(filter = 'all') {
   grid.innerHTML = filtered.map(product => `
     <div class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 flex flex-col justify-between">
       <div>
-        <div class="relative h-72 bg-stone-100 overflow-hidden">
+        <div class="relative h-72 img-skeleton overflow-hidden">
+          ${product.video ? `
+          <video src="${product.video}" poster="${product.image}" ${REDUCED_MOTION ? 'controls' : 'autoplay'} muted loop playsinline preload="metadata"
+            aria-label="${product.name}" class="product-img-zoom w-full h-full object-cover"
+            style="object-position:${product.mediaPosition || '50% 50%'}"></video>` : `
           <img
             src="${product.image}"
             alt="${product.name}"
             loading="lazy"
+            decoding="async"
             class="product-img-zoom w-full h-full object-cover object-top"
-            onerror="this.onerror=null;this.src='assets/images/perfumes/placeholder.svg'"
-          />
+            style="${product.mediaPosition ? 'object-position:' + product.mediaPosition : ''}"
+            onerror="this.onerror=null;this.src='${fallbackImage(product)}'"
+          />`}
           <span class="absolute ${product.category === 'dera' ? 'top-3' : 'bottom-3'} left-3 bg-obsidian/85 text-sand text-[11px] font-medium tracking-wider uppercase px-3 py-1 rounded-full backdrop-blur-sm">
             ${product.badge}
           </span>
@@ -230,7 +255,7 @@ function renderProducts(filter = 'all') {
           <h3 class="font-serif text-2xl font-semibold text-obsidian leading-snug mb-2">${product.name}</h3>
           <p class="text-sm text-stone-600 line-clamp-2 mb-3">${product.description}</p>
           <div class="text-xs text-sage bg-sageLight/70 px-3 py-1.5 rounded-lg inline-block">
-            ✨ ${product.pairingNote}
+            ${ICON_SPARK}${product.pairingNote}
           </div>
         </div>
       </div>
@@ -238,19 +263,19 @@ function renderProducts(filter = 'all') {
       <div class="px-5 pb-5 pt-3 border-t border-stone-100">
         <div class="mb-3">
           <label for="size-${product.id}" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">${product.category === 'dera' ? 'Dera Size' : 'Bottle Size'}</label>
-          <select id="size-${product.id}" onchange="onCardSizeChange('${product.id}')" class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm bg-sand focus:outline-none focus:border-gold">
+          <select id="size-${product.id}" onchange="onCardSizeChange('${product.id}')" class="w-full rounded-lg border border-stone-300 px-3 py-2.5 min-h-[44px] text-sm bg-sand focus:outline-none focus:border-gold">
             ${sizeOptionsHTML(product)}
           </select>
           <p id="size-err-${product.id}" class="hidden text-xs text-terracotta mt-1">Please choose a size first.</p>
         </div>
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-xs text-stone-400 block">In Stock</span>
+            <span class="text-xs text-stone-600 block">Preorder</span>
             <span id="price-${product.id}" class="text-lg font-bold text-obsidian">${formatKES(product.price)}</span>
           </div>
           <button
             onclick="addFromCard('${product.id}')"
-            class="bg-obsidian hover:bg-goldDark text-sand text-sm font-medium px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+            class="bg-obsidian hover:bg-goldDark text-sand text-sm font-medium px-4 py-2.5 min-h-[44px] rounded-xl transition-colors cursor-pointer">
             + Add to Bag
           </button>
         </div>
@@ -264,28 +289,27 @@ function renderBundles() {
   const container = document.getElementById("bundles-grid");
   if (!container) return;
 
-  const fallback = "assets/images/deras/Dera-1.png";
   container.innerHTML = CURATED_BUNDLES.map(bundle => {
     const dera = getProduct(bundle.deraId);
     const perfume = getProduct(bundle.perfumeId);
     return `
     <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden flex flex-col justify-between text-sand">
-      <div class="grid grid-cols-5 h-56 bg-obsidian/40">
+      <div class="grid grid-cols-5 h-56 img-skeleton">
         <img src="${dera.image}" alt="${dera.name}" loading="lazy" class="col-span-3 w-full h-full object-cover object-top" />
         <img src="${perfume.image}" alt="${perfume.name}" loading="lazy" class="col-span-2 w-full h-full object-cover"
-          onerror="this.onerror=null;this.src='${fallback}'" />
+          onerror="this.onerror=null;this.src='assets/images/perfumes/placeholder.svg'" />
       </div>
       <div class="p-6 pb-0">
         <div class="flex items-center justify-between mb-3">
           <span class="bg-gold text-obsidian text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">${bundle.tag}</span>
-          <span class="text-xs text-stone-300">Ready for Dispatch</span>
+          <span class="text-xs text-stone-300">Delivered Nationwide</span>
         </div>
         <h3 class="font-serif text-2xl font-semibold mb-2">${bundle.name}</h3>
         <p class="text-sm text-stone-300 mb-4">${bundle.items}</p>
       </div>
       <div class="m-6 mt-0 pt-4 border-t border-white/15 flex items-center justify-between">
         <div>
-          <span class="text-xs text-stone-400 line-through block">${formatKES(bundle.regularPrice)}</span>
+          <span class="text-xs text-stone-300 line-through block">${formatKES(bundle.regularPrice)}</span>
           <span class="text-xl font-bold text-gold">${formatKES(bundle.bundlePrice)}</span>
         </div>
         <button onclick="addBundleToCart('${bundle.deraId}', '${bundle.perfumeId}')"
@@ -423,7 +447,7 @@ function updateCartUI() {
     itemsContainer.innerHTML = `
       <div class="text-center py-12 text-stone-500">
         <p class="font-serif text-2xl text-obsidian mb-2">Your shopping bag is empty</p>
-        <p class="text-sm">Explore our coastal silk Deras and fine perfumes to curate your signature look.</p>
+        <p class="text-sm">Explore our coastal Deras and fine perfumes to curate your signature look.</p>
       </div>`;
     summaryContainer.innerHTML = "";
     if (detailsBox) detailsBox.classList.add("hidden");
@@ -436,7 +460,7 @@ function updateCartUI() {
     const missing = !item.size;
     return `
     <div class="flex gap-4 py-4 border-b border-stone-200 items-start">
-      <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover rounded-lg bg-stone-100" />
+      <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover rounded-lg img-skeleton" decoding="async" onerror="this.onerror=null;this.src='${fallbackImage(product)}'" />
       <div class="flex-1">
         <h4 class="font-serif text-lg font-semibold text-obsidian leading-tight">${item.name}</h4>
         <p class="text-xs text-stone-500 mb-2">${formatKES(item.price)} each</p>
@@ -446,9 +470,9 @@ function updateCartUI() {
         </select>
         ${missing ? `<p class="text-[11px] text-terracotta mb-2">Choose a size to continue</p>` : ""}
         <div class="flex items-center gap-3">
-          <button onclick="updateQty('${item.key}', -1)" class="w-7 h-7 rounded-full border border-stone-300 flex items-center justify-center text-sm hover:bg-stone-100 cursor-pointer">-</button>
+          <button onclick="updateQty('${item.key}', -1)" class="w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-base hover:bg-stone-100 cursor-pointer">-</button>
           <span class="text-sm font-semibold">${item.qty}</span>
-          <button onclick="updateQty('${item.key}', 1)" class="w-7 h-7 rounded-full border border-stone-300 flex items-center justify-center text-sm hover:bg-stone-100 cursor-pointer">+</button>
+          <button onclick="updateQty('${item.key}', 1)" class="w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-base hover:bg-stone-100 cursor-pointer">+</button>
         </div>
       </div>
       <div class="text-right font-bold text-obsidian text-sm">${formatKES(item.price * item.qty)}</div>
@@ -460,7 +484,7 @@ function updateCartUI() {
     <div class="space-y-2 text-sm mb-4">
       <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>${formatKES(subtotal)}</span></div>
       ${hasCombo ? `
-        <div class="flex justify-between text-sage font-medium"><span>✨ Scent & Drape Combo (5% Off)</span><span>-${formatKES(discount)}</span></div>
+        <div class="flex justify-between text-sage font-medium"><span>${ICON_SPARK}Scent & Drape Combo (5% Off)</span><span>-${formatKES(discount)}</span></div>
       ` : `
         <p class="text-xs text-goldDark bg-gold/10 p-2 rounded-lg">Tip: Add both a Dera & a Perfume to unlock 5% off your order!</p>
       `}
@@ -503,6 +527,8 @@ function setFieldError(field, message) {
     err.classList.toggle("hidden", !message);
   }
   if (input) {
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (message) input.setAttribute("aria-describedby", "err-" + field); else input.removeAttribute("aria-describedby");
     input.classList.toggle("border-terracotta", Boolean(message));
     input.classList.toggle("border-stone-300", !message);
   }
@@ -526,6 +552,13 @@ function validateCheckout() {
   check("delivery-location", data.location.length < 3, "Enter your town / county.");
   check("delivery-address", data.address.length < 3, "Enter your estate, street or pickup point.");
 
+  const FIELD_NAMES = { "customer-name": "full name", "customer-phone": "phone number", "delivery-location": "town / county", "delivery-address": "estate or pickup point" };
+  const summary = document.getElementById("checkout-summary");
+  if (summary) {
+    summary.textContent = problems.length ? "Please check: " + problems.map(f => FIELD_NAMES[f]).join(", ") + "." : "";
+    summary.classList.toggle("hidden", !problems.length);
+    if (problems.length) summary.focus();
+  }
   const unsized = cart.filter(i => !i.size);
   const box = document.getElementById("checkout-error");
   let sizeMsg = "";
@@ -543,8 +576,9 @@ function checkoutWhatsApp() {
   if (cart.length === 0) return;
   const { ok, data, firstBad } = validateCheckout();
   if (!ok) {
-    const target = firstBad ? document.getElementById(firstBad) : document.getElementById("cart-items");
-    if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); if (firstBad) target.focus(); }
+    // Focus moves to the error summary (set in validateCheckout); inline errors stay on each field
+    const target = firstBad ? document.getElementById("checkout-summary") : document.getElementById("cart-items");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
 
@@ -596,19 +630,11 @@ function recommendPairing() {
   const gender = document.getElementById("quiz-gender").value;
   const resultBox = document.getElementById("quiz-result");
 
-  let dera = PRODUCTS[0];
-  let perfume = PRODUCTS[5];
-
-  if (mood === "sunset") {
-    dera = PRODUCTS.find(p => p.id === "dera-02");
-    perfume = gender === "men" ? PRODUCTS.find(p => p.id === "perf-m-02") : PRODUCTS.find(p => p.id === "perf-w-01");
-  } else if (mood === "evening") {
-    dera = PRODUCTS.find(p => p.id === "dera-03");
-    perfume = gender === "men" ? PRODUCTS.find(p => p.id === "perf-m-01") : PRODUCTS.find(p => p.id === "perf-w-02");
-  } else {
-    dera = PRODUCTS.find(p => p.id === "dera-04");
-    perfume = gender === "men" ? PRODUCTS.find(p => p.id === "perf-m-04") : PRODUCTS.find(p => p.id === "perf-w-03");
-  }
+  const women = { sunset: "perf-w-01", evening: "perf-w-02", minimal: "perf-w-02" };
+  const men = { sunset: "perf-m-02", evening: "perf-m-01", minimal: "perf-m-04" };
+  const deraFor = { sunset: "dera-02", evening: "dera-03", minimal: "dera-04" };
+  const dera = getProduct(deraFor[mood]);
+  const perfume = getProduct((gender === "men" ? men : women)[mood]);
 
   resultBox.innerHTML = `
     <div class="mt-6 p-5 bg-sand rounded-2xl border border-gold/40 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -625,3 +651,98 @@ function recommendPairing() {
     </div>
   `;
 }
+
+// Pause / play the hero videos (also starts paused for visitors who prefer reduced motion)
+function toggleHeroMotion() {
+  heroPaused = !heroPaused;
+  const btn = document.getElementById("hero-motion-btn");
+  const videos = document.querySelectorAll(".hero-slide-video");
+  if (heroPaused) {
+    videos.forEach(v => v.pause());
+  } else {
+    const active = document.querySelectorAll(".hero-slide")[currentHeroSlide];
+    if (active) playSlideVideos(active);
+  }
+  if (btn) {
+    btn.textContent = heroPaused ? "Play video" : "Pause video";
+    btn.setAttribute("aria-pressed", String(heroPaused));
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("hero-motion-btn");
+  if (btn && heroPaused) { btn.textContent = "Play video"; btn.setAttribute("aria-pressed", "true"); }
+});
+
+
+// ---------- Navigation: smart hide/show, mobile menu, section highlight ----------
+function toggleMobileMenu() {
+  const menu = document.getElementById("mobile-menu");
+  const btn = document.getElementById("menu-btn");
+  const open = menu.classList.toggle("hidden") === false;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (open) document.getElementById("site-header").classList.remove("nav-hidden");
+}
+function closeMobileMenu() {
+  const menu = document.getElementById("mobile-menu");
+  const btn = document.getElementById("menu-btn");
+  if (!menu || menu.classList.contains("hidden")) return;
+  menu.classList.add("hidden");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label", "Open menu");
+}
+
+function initSmartHeader() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  let lastY = window.scrollY;
+  let ticking = false;
+  const THRESHOLD = 8;
+
+  const update = () => {
+    const y = window.scrollY;
+    const delta = y - lastY;
+    const menuOpen = !document.getElementById("mobile-menu").classList.contains("hidden");
+    header.classList.toggle("nav-scrolled", y > 10);
+    if (y < 80 || menuOpen) {
+      header.classList.remove("nav-hidden");
+    } else if (delta > THRESHOLD) {
+      header.classList.add("nav-hidden");     // scrolling down: get out of the way
+    } else if (delta < -THRESHOLD) {
+      header.classList.remove("nav-hidden");  // scrolling up: bring it back
+    }
+    if (Math.abs(delta) > THRESHOLD) lastY = y;
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+
+  // Keyboard users tabbing into the bar should always see it
+  header.addEventListener("focusin", () => header.classList.remove("nav-hidden"));
+  update();
+}
+
+function initScrollSpy() {
+  const links = document.querySelectorAll("[data-spy]");
+  const targets = [...links].map(l => document.getElementById(l.dataset.spy)).filter(Boolean);
+  if (!targets.length || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(l => {
+        const on = l.dataset.spy === entry.target.id;
+        l.classList.toggle("is-active", on);
+        if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  targets.forEach(t => observer.observe(t));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initSmartHeader();
+  initScrollSpy();
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMobileMenu(); });
+});

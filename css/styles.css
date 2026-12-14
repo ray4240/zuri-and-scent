@@ -59,3 +59,62 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
+
+/* ---- UX additions: accessibility, loading feedback, motion ---- */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #8A6420;
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: #161311; color: #FAF7F2; padding: 12px 18px; border-radius: 10px; font-weight: 600;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* Shimmer shows behind a photo while it loads, so cards never jump or look empty */
+.img-skeleton {
+  background: linear-gradient(90deg, #EFE9DF 25%, #F7F2EA 50%, #EFE9DF 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .product-card:hover { transform: none; }
+  .product-card:hover .product-img-zoom { transform: none; }
+}
+
+/* ---- Navigation: hide on scroll down, show on scroll up ---- */
+#site-header {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+#site-header.nav-hidden { transform: translateY(-105%); }
+#site-header.nav-scrolled { box-shadow: 0 10px 28px -14px rgba(22, 19, 17, 0.35); }
+/* thin gold line under the bar */
+#site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #C59B48 25%, #C59B48 75%, transparent);
+  opacity: 0.55; pointer-events: none;
+}
+.glass-nav { background: rgba(250, 247, 242, 0.92); }
+
+/* animated underline on nav links */
+.nav-link { position: relative; padding: 8px 0; transition: color 0.2s ease; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
+  background: #C59B48; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover, .nav-link.is-active { color: #8A6420; }
+.nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+
+/* keep section titles clear of the sticky bar when jumping to them */
+section[id], div[id="collections"], div[id="bundles"], div[id="lookbook"] { scroll-margin-top: 88px; }
