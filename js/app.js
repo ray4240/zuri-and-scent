@@ -294,10 +294,17 @@ function renderBundles() {
     const perfume = getProduct(bundle.perfumeId);
     return `
     <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden flex flex-col justify-between text-sand">
-      <div class="grid grid-cols-5 h-56 img-skeleton">
-        <img src="${dera.image}" alt="${dera.name}" loading="lazy" class="col-span-3 w-full h-full object-cover object-top" />
-        <img src="${perfume.image}" alt="${perfume.name}" loading="lazy" class="col-span-2 w-full h-full object-cover"
-          onerror="this.onerror=null;this.src='assets/images/perfumes/placeholder.svg'" />
+      <div class="grid grid-cols-5 h-56 overflow-hidden">
+        <div class="col-span-3 relative img-skeleton overflow-hidden">
+          <img src="${dera.image}" alt="${dera.name}" loading="lazy" decoding="async"
+            class="absolute inset-0 w-full h-full object-cover" style="object-position:${dera.mediaPosition || '50% 0%'}"
+            onerror="this.onerror=null;this.src='assets/images/deras/Dera-1.webp'" />
+        </div>
+        <div class="col-span-2 relative bg-white overflow-hidden">
+          <img src="${perfume.image}" alt="${perfume.name}" loading="lazy" decoding="async"
+            class="absolute inset-0 w-full h-full object-contain p-2"
+            onerror="this.onerror=null;this.src='assets/images/perfumes/placeholder.svg'" />
+        </div>
       </div>
       <div class="p-6 pb-0">
         <div class="flex items-center justify-between mb-3">

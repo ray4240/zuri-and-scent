@@ -51,15 +51,15 @@
   <!-- NAVIGATION -->
   <header id="site-header" class="sticky top-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 rounded-full" aria-label="Zuri &amp; Scent home">
+      <a href="#" class="flex items-center gap-3 rounded-full shrink-0" aria-label="Zuri &amp; Scent home">
         <img src="assets/images/logo/logo-mark.svg" alt="" width="46" height="46" class="w-11 h-11 drop-shadow-sm" />
         <div>
-          <span class="font-serif text-[26px] font-bold tracking-tight text-obsidian block leading-none">Zuri <span class="italic text-goldDark">&amp;</span> Scent</span>
-          <span class="text-[10px] uppercase tracking-[0.28em] text-stone-600">Coastal Deras • Fine Perfume</span>
+          <span class="font-serif text-[26px] font-bold tracking-tight text-obsidian block leading-none whitespace-nowrap">Zuri <span class="italic text-goldDark">&amp;</span> Scent</span>
+          <span class="hidden sm:block text-[9px] uppercase tracking-[0.22em] text-stone-600 whitespace-nowrap mt-1">Deras • Fine Perfume</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700" aria-label="Main">
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-stone-700 whitespace-nowrap" aria-label="Main">
         <a href="#collections" data-spy="collections" class="nav-link">Shop All</a>
         <a href="#collections" onclick="renderProducts('dera')" class="nav-link">Coastal Deras</a>
         <a href="#collections" onclick="renderProducts('perfume-women')" class="nav-link">Women's Scents</a>
@@ -69,19 +69,19 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button onclick="openCart()" aria-label="Open shopping bag" class="relative bg-obsidian text-sand pl-4 pr-3 py-2.5 min-h-[44px] rounded-full text-sm font-medium hover:bg-goldDark transition-colors flex items-center gap-2.5 cursor-pointer">
+        <button onclick="openCart()" aria-label="Open shopping bag" class="relative shrink-0 whitespace-nowrap bg-obsidian text-sand pl-4 pr-3 py-2.5 min-h-[44px] rounded-full text-sm font-medium hover:bg-goldDark transition-colors flex items-center gap-2.5 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
           <span class="hidden sm:inline">Shopping Bag</span>
           <span id="cart-count" aria-live="polite" class="bg-gold text-obsidian text-xs font-bold min-w-[22px] h-[22px] px-1 rounded-full flex items-center justify-center">0</span>
         </button>
-        <button id="menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-obsidian hover:bg-stone-100 cursor-pointer">
+        <button id="menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-obsidian hover:bg-stone-100 cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200/80 bg-sand/95">
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-stone-200/80 bg-sand/95">
       <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col text-base font-medium text-obsidian" aria-label="Mobile">
         <a href="#collections" onclick="renderProducts('all');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Shop All</a>
         <a href="#collections" onclick="renderProducts('dera');closeMobileMenu()" class="py-3 border-b border-stone-200/70">Coastal Deras</a>
